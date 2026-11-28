@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyTrack</title>
+<link rel="icon" href="logso.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     LOGIN SCREEN
+     ========================================================================== -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo" aria-label="StudyTrack academic logo">🎓</div>
+      <span>StudyTrack</span>
+    </div>
+    <p class="muted">Student Academic Performance Monitoring System</p>
+
+    <form id="loginForm">
+      <label class="login-field">Sign in as
+        <select id="loginRole" required>
+          <option value="Student">STUDENT</option>
+          <option value="Teacher">TEACHER</option>
+          <option value="Administrator">ADMIN</option>
+        </select>
+      </label>
+
+      <label class="login-field">Username
+        <input id="loginUsername" autocomplete="username" placeholder="Enter username" required>
+      </label>
+
+      <label class="login-field">Password
+        <div class="password-row">
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button class="secondary" id="togglePassword" type="button" aria-label="Show password">Show</button>
+        </div>
+      </label>
+
+      <button class="primary" type="submit">Log in</button>
+      <div class="login-error" id="loginError">The username, password, or account type is incorrect.</div>
+    </form>
+
+    <div class="demo-accounts">
+      <b>Demo accounts</b> (seeded in the database)<br>
+      STUDENT: <b>student</b> / <b>student123</b><br>
+      TEACHER: <b>teacher</b> / <b>teacher123</b><br>
+      ADMIN: <b>admin</b> / <b>admin123</b>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     APP SHELL (shown after login)
+     ========================================================================== -->
+<div class="app" id="appShell" style="display:none">
+
+  <!-- Sidebar navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo" aria-label="StudyTrack academic logo">🎓</div>
+      <span>StudyTrack</span>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button class="nav" data-page="grades"><span class="ico">▤</span>My Grades</button>
+    <button class="nav" data-page="schedule"><span class="ico">▦</span>Class Schedule</button>
+    <button class="nav" data-page="assignments"><span class="ico">☑</span>Assignments</button>
+    <button class="nav" data-page="announcements"><span class="ico">◉</span>Announcements</button>
+    <button class="nav" data-page="notifications"><span class="ico">♧</span>Notifications <span class="nav-badge" id="navBadge" style="display:none">0</span></button>
+
+    <div class="nav-label" style="margin-top:20px">MANAGEMENT</div>
+    <button class="nav" data-page="students"     data-roles="Teacher,Administrator"><span class="ico">♙</span>Students</button>
+    <button class="nav" data-page="managegrades" data-roles="Teacher,Administrator"><span class="ico">✎</span>Manage Grades</button>
+    <button class="nav" data-page="reports"      data-roles="Teacher,Administrator"><span class="ico">▥</span>Academic Reports</button>
+
+    <div class="side-bottom">
+      Academic Performance Monitoring<br>
+      <span style="opacity:.7">StudyTrack · v2.0 · REST API</span>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <div class="crumb">StudyTrack <span class="crumb-sep">/</span><b id="crumb">Dashboard</b></div>
+      </div>
+      <div class="top-right">
+        <span class="role-select" id="currentAccount">Student account</span>
+        <button class="secondary" id="bell" title="Notifications">♧</button>
+        <div class="avatar" id="avatar">ST</div>
+        <button class="secondary" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <!-- Pages are rendered into this element by the router -->
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<!-- Third-party component: Chart.js (MIT) loaded from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- StudyTrack wrapper (adapter) around the chart component -->
+<script src="charts.js"></script>
+<!-- StudyTrack REST client (Deliverable 11): all communication with the back-end API goes through this file -->
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

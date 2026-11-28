@@ -1,0 +1,972 @@
+/* ==========================================================================
+   TABLE OF CONTENTS (CSS)
+   1. Theme variables & base reset
+   2. App layout (sidebar, topbar, content)
+   3. Dashboard (welcome, stat cards, panels)
+   4. Lists (grades, tasks, announcements, schedule, notifications)
+   5. Tables, toolbars & form controls
+   6. Login screen
+   7. Manage Grades (bulk grade sheet)
+   8. Toast
+   9. Responsive rules
+   10. Chart component (Deliverable 10)
+   ========================================================================== */
+
+
+/* 1. THEME VARIABLES & BASE RESET
+   -------------------------------------------------------------------------- */
+:root {
+  --navy:  #29134f;
+  --blue:  #7650d8;
+  --pale:  #f0eaff;
+  --ink:   #241b35;
+  --muted: #776e89;
+  --line:  #e8e0f2;
+  --bg:    #f8f5fc;
+  --white: #fff;
+  --green: #168568;
+  --amber: #b7791f;
+  --red:   #c2414b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font: 14px/1.45 Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 0; }
+
+
+/* 2. APP LAYOUT
+   -------------------------------------------------------------------------- */
+.app { display: flex; min-height: 100vh; }
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 15px;
+  background: var(--navy);
+  color: #dbe6f7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 12px 28px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #c4b0ff, #7042d4);
+  box-shadow: 0 7px 18px #14052f33;
+  font-size: 20px;
+}
+
+.nav-label {
+  padding: 10px 13px;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #c2b0e4;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 2px 0;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: transparent;
+  color: #e2d8f4;
+  text-align: left;
+}
+.nav:hover,
+.nav.active { background: #4a2b78; color: #fff; }
+.nav .ico { width: 20px; text-align: center; font-size: 16px; }
+
+.nav-badge {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: #edaa45;
+  color: #142b4a;
+  font-size: 10px;
+}
+
+.side-bottom {
+  margin-top: auto;
+  padding: 15px 12px;
+  border-top: 1px solid #4a3370;
+  color: #9db1ce;
+  font-size: 12px;
+}
+
+/* --- Main area & topbar --- */
+.main { flex: 1; min-width: 0; }
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 34px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.top-right   { display: flex; align-items: center; gap: 17px; }
+
+.crumb { color: var(--muted); font-size: 13px; }
+.crumb-sep { margin: 0 8px; }
+
+.role-select {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee5ff;
+  color: #6541b8;
+  font-weight: 800;
+}
+
+.mobile-menu { display: none; background: transparent; font-size: 22px; }
+
+/* --- Page content wrapper --- */
+.content { max-width: 1400px; margin: auto; padding: 30px 34px; }
+
+.page-title { margin: 0 0 6px; font-size: 24px; }
+.page-desc  { margin: 0 0 24px; color: var(--muted); }
+
+
+/* 3. DASHBOARD
+   -------------------------------------------------------------------------- */
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.welcome h1 { margin: 0 0 6px; font-size: 27px; letter-spacing: -.7px; }
+.welcome p  { margin: 0; color: var(--muted); }
+
+.date-pill {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #52617a;
+  white-space: nowrap;
+}
+
+/* --- Stat cards --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 14px #1b355508;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stat-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--pale);
+  color: var(--blue);
+  font-size: 17px;
+}
+.stat-num  { margin: 12px 0 4px; font-size: 27px; font-weight: 800; letter-spacing: -.7px; }
+.stat-foot { color: var(--muted); font-size: 12px; }
+.positive  { color: var(--green); font-weight: 700; }
+
+/* --- Two-column layout & panels --- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  min-width: 0;
+  margin-bottom: 20px;
+  padding: 21px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+.panel h2 { margin: 0; font-size: 16px; }
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.sub  { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.link { padding: 5px; background: transparent; color: var(--blue); font-size: 12px; font-weight: 700; }
+
+
+/* 4. LISTS
+   -------------------------------------------------------------------------- */
+
+/* --- Grade rows & progress bars --- */
+.grade-row {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr 54px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eef1f6;
+}
+.grade-row:last-child { border-bottom: 0; }
+
+.course  { font-weight: 700; }
+.teacher { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.grade   { font-size: 18px; font-weight: 800; text-align: right; }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bar {
+  height: 7px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #edf1f7;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--blue);
+}
+
+.report-row { margin: 17px 0; }
+.report-row-head { display: flex; justify-content: space-between; gap: 12px; }
+
+/* --- Status tags --- */
+.tag {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tag.good { color: #087653; background: #e5f7ef; }
+.tag.warn { color: #a85e09; background: #fff3dd; }
+.tag.bad  { color: #b42332; background: #ffe9ec; }
+
+/* --- Assignments (dashboard widget) --- */
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef1f6;
+}
+.task:last-child { border: 0; }
+.task strong { display: block; font-size: 13px; }
+.task small  { display: block; margin-top: 4px; color: var(--muted); }
+.task-dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #edaa45;
+}
+
+/* --- Announcements (dashboard widget) --- */
+.announcement { padding: 13px 0; border-bottom: 1px solid #eef1f6; }
+.announcement:last-child { border: 0; }
+.announcement strong { font-size: 13px; }
+.announcement p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+
+/* --- Class schedule --- */
+.schedule-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eef1f6; }
+.time { flex-shrink: 0; width: 66px; color: var(--muted); font-size: 12px; }
+.classbox { padding-left: 12px; border-left: 3px solid #5b8af4; }
+.classbox strong { display: block; font-size: 13px; }
+.classbox small  { color: var(--muted); }
+
+/* --- Notices (announcements & notifications pages) --- */
+.notice { display: flex; gap: 14px; padding: 17px 0; border-bottom: 1px solid #eef1f6; }
+.notice-icon {
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--pale);
+  font-size: 18px;
+}
+.notice p    { margin: 5px 0; color: var(--muted); font-size: 12px; }
+.notice time { color: #94a0b2; font-size: 11px; }
+
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+
+
+/* 5. TABLES, TOOLBARS & FORM CONTROLS
+   -------------------------------------------------------------------------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  outline-color: var(--blue);
+}
+
+.primary {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+.secondary {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+table { width: 100%; min-width: 600px; border-collapse: collapse; }
+th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid #eef1f6; }
+th {
+  background: #fafbfd;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+td { font-size: 13px; }
+tr:last-child td { border: 0; }
+
+
+/* 6. LOGIN SCREEN
+   -------------------------------------------------------------------------- */
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, #9d7cf5 0, transparent 32%),
+    linear-gradient(135deg, #251044, #5b32a8 55%, #8660e8);
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 60px #081b3b55;
+}
+.login-card .muted   { margin: 0 0 24px; color: var(--muted); }
+.login-card .primary { width: 100%; margin-top: 10px; padding: 12px; }
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.login-field { display: block; margin: 16px 0; font-size: 13px; font-weight: 700; }
+.login-field input,
+.login-field select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #1c2940;
+  -webkit-text-fill-color: #1c2940;
+  caret-color: #1c2940;
+}
+.login-field input::placeholder { color: #718096; opacity: 1; }
+.login-field input:-webkit-autofill {
+  -webkit-text-fill-color: #1c2940;
+  box-shadow: 0 0 0 1000px #fff inset;
+}
+
+.password-row { display: flex; gap: 8px; margin-top: 7px; }
+.login-field .password-row input { flex: 1; min-width: 0; margin-top: 0; }
+
+.login-error {
+  display: none;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #ffe9ec;
+  color: #b42332;
+  font-size: 13px;
+}
+
+.demo-accounts {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f5f7fb;
+  color: #52617a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* 7. MANAGE GRADES (bulk grade sheet)
+   -------------------------------------------------------------------------- */
+.bulk-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.bulk-tools label  { color: var(--muted); font-size: 12px; font-weight: 700; }
+.bulk-tools select {
+  display: block;
+  min-width: 180px;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.grade-input     { width: 88px; padding: 8px; border: 1px solid var(--line); border-radius: 7px; }
+.grade-save-note { margin-top: 12px; color: var(--muted); font-size: 12px; }
+.grade-message   { margin-top: 14px; }
+
+
+/* 8. TOAST
+   -------------------------------------------------------------------------- */
+.toast {
+  display: none;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background: #29134f;
+  color: white;
+  box-shadow: 0 8px 30px #10233b33;
+}
+.toast.show { display: block; }
+
+
+/* 9. RESPONSIVE RULES
+   -------------------------------------------------------------------------- */
+@media (max-width: 1050px) {
+  .sidebar { width: 210px; }
+  .stats   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layout  { grid-template-columns: 1fr; }
+  .content { padding: 24px; }
+  .topbar  { padding: 0 24px; }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    width: 250px;
+  }
+  .sidebar.open { display: flex; }
+
+  .mobile-menu { display: block; }
+  .topbar      { height: 65px; padding: 0 16px; }
+  .top-right   { gap: 9px; }
+  .crumb       { display: none; }
+  .content     { padding: 22px 15px; }
+  .stats       { gap: 10px; }
+  .card        { padding: 15px; }
+  .stat-num    { font-size: 23px; }
+  .welcome     { display: block; }
+  .welcome h1  { font-size: 23px; }
+  .date-pill   { display: inline-block; margin-top: 13px; }
+}
+
+@media (max-width: 500px) {
+  .login-card  { padding: 24px; }
+  .grade-input { width: 70px; }
+}
+
+
+/* 10. CHART COMPONENT (Deliverable 10)
+   -------------------------------------------------------------------------- */
+.chart-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 20px; }
+.chart-box  { position: relative; height: 300px; margin-top: 14px; }
+.chart-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 1050px) { .chart-grid { grid-template-columns: 1fr; } }
+
+
+/* 11. COLLEGE GRADE SHEET (quick tools, summary, tips)
+   -------------------------------------------------------------------------- */
+.quick-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 11px;
+  background: var(--pale);
+}
+.quick-tools select { padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.quick-tools .check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+
+.grade-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.grade-avg  { margin-left: 6px; color: var(--muted); font-size: 12px; }
+.unsaved    { color: var(--amber); font-size: 12px; font-weight: 700; }
+
+.grade-input { width: 110px; }
+.grade-input:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.grade-input.input-error { border-color: var(--red); background: #fff6f7; }
+.result-grade { font-size: 15px; }
+.result-grade .sub { font-size: 11px; }
+
+.grade-tips { margin: 14px 0 6px; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.scale-box { margin-top: 10px; font-size: 13px; }
+.scale-box summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+.scale-box table { max-width: 460px; }
+
+/* Grade suggestions popup */
+.grade-suggest {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 10px 30px #29134f2e;
+}
+.gs-item { display: flex; justify-content: space-between; gap: 18px; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+.gs-item b { font-size: 14px; }
+.gs-item small { color: var(--muted); }
+.gs-item.good b { color: var(--green); }
+.gs-item.bad  b { color: var(--red); }
+.gs-item.warn b { color: var(--amber); }
+.gs-item:hover, .gs-item.active { background: var(--pale); }
+
+
+/* 12. ADMINISTRATOR GRADE RECORDS (read-only review)
+   -------------------------------------------------------------------------- */
+.admin-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+.admin-filters label { color: var(--muted); font-size: 12px; font-weight: 700; }
+.admin-filters label.grow { flex: 1; min-width: 180px; }
+.admin-filters select { display: block; min-width: 150px; margin-top: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+.gcell { font-weight: 800; }
+.gcell.good { color: var(--green); }
+.gcell.bad  { color: var(--red); }
+.gcell.warn { color: var(--amber); }
+.gcell.none { color: var(--muted); font-weight: 400; }
+
+
+/* 13. STUDENT DETAILS WINDOW
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: #1d0b3d88;
+}
+.modal {
+  position: relative;
+  width: min(100%, 760px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px #14052f66;
+}
+.modal h2 { margin: 0 0 3px; font-size: 20px; }
+.modal h3 { margin: 22px 0 8px; font-size: 14px; }
+.modal-close { position: absolute; top: 16px; right: 16px; padding: 6px 10px; }
+
+.modal-head { display: flex; align-items: center; gap: 16px; padding-right: 40px; }
+.modal-avatar {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee5ff;
+  color: #6541b8;
+  font-size: 22px;
+  font-weight: 800;
+}
+.modal-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.modal-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.modal-stats div { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.modal-stats span  { display: block; color: var(--muted); font-size: 11px; }
+.modal-stats b     { display: block; margin: 3px 0 1px; font-size: 21px; letter-spacing: -.5px; }
+.modal-stats small { color: var(--muted); font-size: 11px; }
+
+.modal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 22px; }
+.profile { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: 13px; }
+.profile dt { color: var(--muted); }
+.profile dd { margin: 0; font-weight: 700; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+@media (max-width: 700px) {
+  .modal { padding: 20px 16px; }
+  .modal-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modal-grid  { grid-template-columns: 1fr; }
+}
+
+
+/* 14. ACTIVITIES (submitted / late / missing)
+   -------------------------------------------------------------------------- */
+.tag.muted { color: #5b5470; background: #efeaf6; }
+td .sub { margin-top: 4px; }
+.act-select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+.act-select.submitted { color: #087653; background: #e5f7ef; border-color: #bfe8d6; }
+.act-select.late      { color: #a85e09; background: #fff3dd; border-color: #f2dcae; }
+.act-select.missing   { color: #b42332; background: #ffe9ec; border-color: #f4c3ca; }
+.act-select.pending   { color: #5b5470; background: #efeaf6; }
+
+
+/* 15. SEMESTER TABS & GRADE CALCULATOR
+   -------------------------------------------------------------------------- */
+.sem-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+.sem-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-weight: 700;
+}
+.sem-btn:hover { border-color: var(--blue); color: var(--blue); }
+.sem-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sem-year { margin-left: 6px; color: var(--muted); font-size: 12px; }
+
+.calc-note {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  background: var(--pale);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.modal .sem-tabs { margin: 0 0 12px; }
+
+
+/* ==========================================================================
+   11. Deliverable 11 additions (REST integration)
+   ========================================================================== */
+
+/* Form window (Add student · Post assignment · Post announcement) */
+.modal.form-modal { max-width: 520px; }
+.form-field { display: block; margin: 14px 0 0; font-size: 13px; font-weight: 700; }
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font: inherit; font-weight: 500; color: var(--ink);
+}
+.form-field textarea { resize: vertical; min-height: 84px; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.form-error { min-height: 20px; margin-top: 12px; color: var(--red); font-size: 13px; font-weight: 700; }
+
+/* Student window: status control + delete */
+.modal-actions { flex-wrap: wrap; align-items: center; }
+.modal-status { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 13px; font-weight: 700; }
+.modal-status select { padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 600; }
+button.danger, .secondary.danger { color: var(--red); border-color: #f4c3ca; }
+.danger-link { color: var(--red); padding-left: 0; }
+
+/* Unread notifications */
+.notice.unread { background: var(--pale); border-radius: 12px; cursor: pointer; }
+.notice time { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+
+/* 12. SECTIONS & REPORTS (Section A / Section B kept apart)
+   -------------------------------------------------------------------------- */
+.chart-grid.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1050px) { .chart-grid.even { grid-template-columns: 1fr; } }
+
+.report-heading { margin: 8px 0 14px; font-size: 18px; letter-spacing: -.3px; }
+
+.report-note {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #f3d9a4;
+  border-radius: 12px;
+  background: #fff8e8;
+  color: #8a5a07;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.report-note.info { border-color: var(--line); background: var(--pale); color: var(--navy); }
+
+.section-block {
+  margin: 0 0 26px;
+  padding: 18px 18px 2px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--blue);
+  border-radius: 15px;
+  background: #fcfbff;
+}
+.section-block.sec-1 { border-left-color: #edaa45; }
+.section-block.sec-2 { border-left-color: var(--green); }
+.section-block.sec-3 { border-left-color: var(--red); }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.section-head h2 { margin: 0; font-size: 18px; }
+.section-block > .table-wrap { margin-bottom: 18px; }
+.section-block .panel { background: #fff; }
+
+
+/* Assignment uploads and readable announcement / notification dialogs */
+.notice-clickable { cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.notice-clickable:hover { background: #f8f5ff; border-color: #c9b7ee; }
+.readable-modal { width: min(100%, 680px); }
+.readable-message { white-space: pre-wrap; line-height: 1.75; color: var(--ink, #29233a); margin-top: 22px; overflow-wrap: anywhere; }
+.submission-upload { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.file-pick { display: inline-flex; align-items: center; gap: 8px; color: var(--purple, #6842a6); font-size: 12px; font-weight: 700; cursor: pointer; }
+.file-pick input { display: block; max-width: 190px; font-size: 11px; }
+.assignment-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+.submission-review-list { display: grid; gap: 10px; margin-top: 20px; }
+.submission-review-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line, #e8e3ef); border-radius: 10px; }
+
+
+/* 13. ASSIGNMENT REMINDERS
+   -------------------------------------------------------------------------- */
+.reminder-panel { margin-bottom: 18px; }
+.reminder-panel h2 { margin: 0 0 10px; font-size: 16px; }
+.reminder-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.reminder-row.due b { color: var(--red); }
+
+
+/* 14. ASSIGNMENTS - Google Classroom style cards, groups and the big assignment window
+   -------------------------------------------------------------------------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
+.chip {
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip b { margin-left: 5px; padding: 1px 7px; border-radius: 999px; background: var(--pale); font-size: 12px; }
+.chip:hover { border-color: #c9b7ee; }
+.chip.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+.chip.active b { background: #ffffff33; color: #fff; }
+
+.assignment-section { margin-bottom: 26px; }
+.as-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.as-head h3 { margin: 0; font-size: 17px; }
+.as-head .count { padding: 1px 9px; border-radius: 999px; background: var(--pale); color: var(--navy); font-size: 12px; font-weight: 700; }
+.as-empty { padding: 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+
+.assignment-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.assignment-card:hover, .assignment-card:focus-visible { border-color: #c9b7ee; box-shadow: 0 8px 22px #7650d822; outline: none; transform: translateY(-1px); }
+.ac-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ece6fb;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 700;
+}
+.assignment-card.finished .ac-icon, .assignment-card.upcoming .ac-icon { background: #e5f7ef; color: #087653; }
+.assignment-card.late .ac-icon, .assignment-card.soon .ac-icon { background: #fff3dd; color: #a85e09; }
+.assignment-card.closed .ac-icon { background: #efeaf6; color: #5b5470; }
+.ac-main { flex: 1; min-width: 0; }
+.ac-title { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+.ac-sub { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.ac-side { flex: none; text-align: right; }
+.ac-due { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.ac-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.ac-side .link { margin-top: 6px; }
+@media (max-width: 640px) {
+  .assignment-card { flex-wrap: wrap; }
+  .ac-side { width: 100%; text-align: left; }
+  .ac-chips { justify-content: flex-start; }
+}
+
+.task-clickable { cursor: pointer; border-radius: 10px; }
+.task-clickable:hover { background: #f8f5ff; }
+
+.assignment-modal { width: min(100%, 780px); }
+.am-eyebrow { margin-bottom: 6px; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; padding-right: 40px; }
+.am-chips { margin-top: 10px; }
+.am-desc { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: #faf8ff; }
+.am-work { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.am-work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.am-work-head h3 { margin: 0; font-size: 16px; }
+.am-counts { display: flex; flex-wrap: wrap; gap: 6px; }
+.am-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.am-file-icon { font-size: 26px; }
+.am-file-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.am-file-actions { display: flex; gap: 10px; }
+.am-file-name { margin-bottom: 4px; overflow-wrap: anywhere; font-size: 13px; }
+.am-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 12px;
+  padding: 22px 16px;
+  border: 2px dashed #c9b7ee;
+  border-radius: 14px;
+  background: #fcfbff;
+  color: var(--blue);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.am-drop:hover { background: #f5f0ff; }
+.am-drop input { display: none; }
+.am-drop small { color: var(--muted); font-weight: 500; }
+.am-thumb { display: block; max-width: 100%; max-height: 200px; margin: 0 auto 12px; border-radius: 10px; border: 1px solid var(--line); }
+.am-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.am-status { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 13px; }
+
+.preview-backdrop { z-index: 60; }
+.preview-modal { width: min(100%, 900px); }
+.preview-modal h2 { padding-right: 40px; overflow-wrap: anywhere; }
+.preview-stage { margin-top: 14px; text-align: center; }
+.preview-stage img { max-width: 100%; max-height: 68vh; border-radius: 10px; }
+.preview-stage iframe { width: 100%; height: 68vh; border: 1px solid var(--line); border-radius: 10px; }

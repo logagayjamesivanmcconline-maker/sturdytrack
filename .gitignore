@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Secrets and local settings (never commit these!)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test and build output
+coverage/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files (the shared .vscode settings ARE committed, personal ones are not)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+
+# Private student assignment uploads
+private_uploads/

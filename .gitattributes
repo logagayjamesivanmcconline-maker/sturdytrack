@@ -1,0 +1,13 @@
+# Let Git fix line endings (Windows CRLF vs. Mac/Linux LF) so diffs stay clean
+* text=auto
+
+*.js   text eol=lf
+*.json text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.zip  binary
